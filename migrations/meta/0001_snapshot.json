@@ -1,0 +1,1211 @@
+{
+  "id": "d81a4e17-6601-4b6c-ae0a-63c1c9ec4403",
+  "prevId": "7713c1bf-32e4-4968-814c-3f1f1b621478",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.audit_logs": {
+      "name": "audit_logs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_email": {
+          "name": "user_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_role": {
+          "name": "user_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "module": {
+          "name": "module",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record_id": {
+          "name": "record_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "details": {
+          "name": "details",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ip_address": {
+          "name": "ip_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timestamp": {
+          "name": "timestamp",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audit_logs_user_id_users_id_fk": {
+          "name": "audit_logs_user_id_users_id_fk",
+          "tableFrom": "audit_logs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.hospicase_claims": {
+      "name": "hospicase_claims",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "claim_id": {
+          "name": "claim_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "insurer_name": {
+          "name": "insurer_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rec_date": {
+          "name": "rec_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "days": {
+          "name": "days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bucket": {
+          "name": "bucket",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "branch": {
+          "name": "branch",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_id": {
+          "name": "loan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "centar_name": {
+          "name": "centar_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_name": {
+          "name": "client_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name_of_insured_person": {
+          "name": "name_of_insured_person",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_spouse": {
+          "name": "client_spouse",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "spouse_name": {
+          "name": "spouse_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_of_admission": {
+          "name": "date_of_admission",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_of_discharge": {
+          "name": "date_of_discharge",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "days_hospitalized": {
+          "name": "days_hospitalized",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_amount": {
+          "name": "claim_amount",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "policy_start_date": {
+          "name": "policy_start_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "policy_number": {
+          "name": "policy_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_status": {
+          "name": "claim_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'pending'"
+        },
+        "instruction_reference_number": {
+          "name": "instruction_reference_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "customer_reference_number": {
+          "name": "customer_reference_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "neft_date": {
+          "name": "neft_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "neft_amount": {
+          "name": "neft_amount",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "required_documents": {
+          "name": "required_documents",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "final_remarks": {
+          "name": "final_remarks",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "remark1": {
+          "name": "remark1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "me": {
+          "name": "me",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "document_up": {
+          "name": "document_up",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doc_bunch_ag2": {
+          "name": "doc_bunch_ag2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hn": {
+          "name": "hn",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_status": {
+          "name": "loan_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "finflux_branch": {
+          "name": "finflux_branch",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "remark": {
+          "name": "remark",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "new_loan_status": {
+          "name": "new_loan_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mo_justified_days": {
+          "name": "mo_justified_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_raise_by_insurance_team": {
+          "name": "first_query_raise_by_insurance_team",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_raise_by_insurance_team_date": {
+          "name": "first_query_raise_by_insurance_team_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_intimation_by_lmf": {
+          "name": "first_query_intimation_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_intimation_by_lmf_date": {
+          "name": "first_query_intimation_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_response_from_client": {
+          "name": "first_response_from_client",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_response_from_client_date": {
+          "name": "first_response_from_client_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_doc_submission_by_lmf": {
+          "name": "first_doc_submission_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_doc_submission_by_lmf_date": {
+          "name": "first_doc_submission_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_raise_by_insurance_team": {
+          "name": "second_query_raise_by_insurance_team",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_raise_by_insurance_team_date": {
+          "name": "second_query_raise_by_insurance_team_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_intimation_by_lmf": {
+          "name": "second_query_intimation_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_intimation_by_lmf_date": {
+          "name": "second_query_intimation_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_response_from_client": {
+          "name": "second_response_from_client",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_response_from_client_date": {
+          "name": "second_response_from_client_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_doc_submission_by_lmf": {
+          "name": "second_doc_submission_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_doc_submission_by_lmf_date": {
+          "name": "second_doc_submission_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_sent_date": {
+          "name": "claim_sent_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "query_raised_date": {
+          "name": "query_raised_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "hospicase_claims_claim_id_unique": {
+          "name": "hospicase_claims_claim_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "claim_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.import_logs": {
+      "name": "import_logs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_email": {
+          "name": "user_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "module": {
+          "name": "module",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "file_name": {
+          "name": "file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record_count": {
+          "name": "record_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "success_count": {
+          "name": "success_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "error_count": {
+          "name": "error_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timestamp": {
+          "name": "timestamp",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "import_logs_user_id_users_id_fk": {
+          "name": "import_logs_user_id_users_id_fk",
+          "tableFrom": "import_logs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.life_insurance_policies": {
+      "name": "life_insurance_policies",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sr_no": {
+          "name": "sr_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doc_received_date": {
+          "name": "doc_received_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "insurer_name": {
+          "name": "insurer_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reco_non_reco": {
+          "name": "reco_non_reco",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "branch": {
+          "name": "branch",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_id": {
+          "name": "loan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "covid_vishwas_loan_id": {
+          "name": "covid_vishwas_loan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "center_id": {
+          "name": "center_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "insurance_loan_id": {
+          "name": "insurance_loan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_name": {
+          "name": "client_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "husband_name": {
+          "name": "husband_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "centre_name": {
+          "name": "centre_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deceased_person": {
+          "name": "deceased_person",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deceased_person_name": {
+          "name": "deceased_person_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "age": {
+          "name": "age",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_date": {
+          "name": "death_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cause_of_death": {
+          "name": "cause_of_death",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_amount": {
+          "name": "loan_amount",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_name": {
+          "name": "loan_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fund_source": {
+          "name": "fund_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_disbursement_date": {
+          "name": "loan_disbursement_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_purpose": {
+          "name": "loan_purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pos_at_time_of_death": {
+          "name": "pos_at_time_of_death",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_insured_amt": {
+          "name": "client_insured_amt",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_amount": {
+          "name": "claim_amount",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "icl_created_date": {
+          "name": "icl_created_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "days": {
+          "name": "days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bucket": {
+          "name": "bucket",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kyc": {
+          "name": "kyc",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bank_passbook": {
+          "name": "bank_passbook",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_sent_date": {
+          "name": "claim_sent_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_raise_by_insurance_team": {
+          "name": "first_query_raise_by_insurance_team",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_raise_by_insurance_team_date": {
+          "name": "first_query_raise_by_insurance_team_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_intimation_by_lmf": {
+          "name": "first_query_intimation_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_query_intimation_by_lmf_date": {
+          "name": "first_query_intimation_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_response_from_client": {
+          "name": "first_response_from_client",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_response_from_client_date": {
+          "name": "first_response_from_client_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_doc_submission_by_lmf": {
+          "name": "first_doc_submission_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_doc_submission_by_lmf_date": {
+          "name": "first_doc_submission_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_raise_by_insurance_team": {
+          "name": "second_query_raise_by_insurance_team",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_raise_by_insurance_team_date": {
+          "name": "second_query_raise_by_insurance_team_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_intimation_by_lmf": {
+          "name": "second_query_intimation_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_query_intimation_by_lmf_date": {
+          "name": "second_query_intimation_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_response_from_client": {
+          "name": "second_response_from_client",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_response_from_client_date": {
+          "name": "second_response_from_client_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_doc_submission_by_lmf": {
+          "name": "second_doc_submission_by_lmf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "second_doc_submission_by_lmf_date": {
+          "name": "second_doc_submission_by_lmf_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "coi": {
+          "name": "coi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "beneficiary_name": {
+          "name": "beneficiary_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bank_name": {
+          "name": "bank_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bank_account_no": {
+          "name": "bank_account_no",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ifsc_code": {
+          "name": "ifsc_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cheque_neft": {
+          "name": "cheque_neft",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cheque_sent_date": {
+          "name": "cheque_sent_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "neft_date": {
+          "name": "neft_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "icl_status": {
+          "name": "icl_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "insurance_loan_closed_date": {
+          "name": "insurance_loan_closed_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claim_status": {
+          "name": "claim_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'pending'"
+        },
+        "remark1": {
+          "name": "remark1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "remark2": {
+          "name": "remark2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "remark3": {
+          "name": "remark3",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_neft_date": {
+          "name": "client_neft_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "revised_payment_light_client": {
+          "name": "revised_payment_light_client",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "me": {
+          "name": "me",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "amount_miss_match_covid_vishwas": {
+          "name": "amount_miss_match_covid_vishwas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "finflux_branch": {
+          "name": "finflux_branch",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_status": {
+          "name": "loan_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.master_sheet_entries": {
+      "name": "master_sheet_entries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "branch_name": {
+          "name": "branch_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_id": {
+          "name": "client_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_id": {
+          "name": "loan_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_name": {
+          "name": "client_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "spouse_name": {
+          "name": "spouse_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "center_id": {
+          "name": "center_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "centre_name": {
+          "name": "centre_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "client_age": {
+          "name": "client_age",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_of_birth": {
+          "name": "date_of_birth",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_amount": {
+          "name": "loan_amount",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_name": {
+          "name": "loan_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbursed_date": {
+          "name": "disbursed_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fund_name": {
+          "name": "fund_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "loan_purpose": {
+          "name": "loan_purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'viewer'"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_email_unique": {
+          "name": "users_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

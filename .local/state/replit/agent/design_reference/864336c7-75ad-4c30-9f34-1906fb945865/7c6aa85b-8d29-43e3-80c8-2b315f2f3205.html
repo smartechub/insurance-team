@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Tracker System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            font-size: 0.875rem;
+        }
+        
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0066CC 0%, #004A99 100%);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            margin: 0.25rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        
+        .stats-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .table-header {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: #0066CC;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #004A99;
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline-primary {
+            color: #0066CC;
+            border-color: #0066CC;
+            border-radius: 8px;
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 0.5rem 0.75rem;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #0066CC;
+            box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .modal-header {
+            background: #f8f9fa;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .role-badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .search-filters {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-buttons .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+        
+        .audit-log {
+            font-size: 0.75rem;
+            color: #6c757d;
+            background: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                width: 280px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.show {
+                left: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar position-fixed top-0 start-0 h-100" style="width: 280px; z-index: 100;">
+        <div class="p-3">
+            <div class="user-info text-white">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-user-circle me-2" style="font-size: 2rem;"></i>
+                    <div>
+                        <div class="fw-semibold">John Smith</div>
+                        <small class="opacity-75">john.smith@company.com</small>
+                    </div>
+                </div>
+                <span class="role-badge bg-warning text-dark">Admin</span>
+            </div>
+            
+            <div class="d-flex align-items-center mb-4">
+                <i class="fas fa-shield-alt me-2 text-white" style="font-size: 1.5rem;"></i>
+                <h4 class="text-white mb-0">Insurance Tracker</h4>
+            </div>
+            
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#life-insurance" onclick="showSection('life-insurance')">
+                        <i class="fas fa-heartbeat me-2"></i>Life Insurance
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#hospicase" onclick="showSection('hospicase')">
+                        <i class="fas fa-hospital me-2"></i>Hospicase Claims
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#audit-logs" onclick="showSection('audit-logs')">
+                        <i class="fas fa-clipboard-list me-2"></i>Audit Logs
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Dashboard</h2>
+                <button class="btn btn-outline-primary" onclick="refreshDashboard()">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh
+                </button>
+            </div>
+            
+            <!-- Summary Statistics -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="mb-1">1,247</h3>
+                        <p class="text-muted mb-0">Total Life Insurance Policies</p>
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up"></i> +12% from last month
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h3 class="mb-1">834</h3>
+                        <p class="text-muted mb-0">Total Hospicase Claims</p>
+                        <small class="text-warning">
+                            <i class="fas fa-arrow-down"></i> -3% from last month
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="mb-1">156</h3>
+                        <p class="text-muted mb-0">Pending Claims</p>
+                        <small class="text-danger">
+                            <i class="fas fa-exclamation-triangle"></i> Requires attention
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="mb-1">678</h3>
+                        <p class="text-muted mb-0">Settled Claims</p>
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up"></i> +8% from last month
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="stats-card">
+                        <h5 class="mb-3">Life Insurance Module</h5>
+                        <p class="text-muted mb-3">Manage life insurance policies, track claims, and monitor policy status.</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="showSection('life-insurance')">
+                                <i class="fas fa-heartbeat me-2"></i>View Policies
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="openAddModal('life-insurance')">
+                                <i class="fas fa-plus me-2"></i>Add New
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="stats-card">
+                        <h5 class="mb-3">Hospicase Module</h5>
+                        <p class="text-muted mb-3">Track hospital claims, manage settlements, and monitor claim status.</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="showSection('hospicase')">
+                                <i class="fas fa-hospital me-2"></i>View Claims
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="openAddModal('hospicase')">
+                                <i class="fas fa-plus me-2"></i>Add New
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Life Insurance Section -->
+        <div id="life-insurance" class="content-section" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Life Insurance Policies</h2>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" onclick="openImportModal('life-insurance')">
+                        <i class="fas fa-upload me-2"></i>Import
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="exportData('life-insurance')">
+                        <i class="fas fa-download me-2"></i>Export
+                    </button>
+                    <button class="btn btn-primary" onclick="openAddModal('life-insurance')">
+                        <i class="fas fa-plus me-2"></i>Add New Policy
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Search</label>
+                        <input type="text" class="form-control" placeholder="Search by name, policy ID, or email..." id="lifeSearchInput">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="lifeStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="expired">Expired</option>
+                            <option value="claimed">Claimed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">State</label>
+                        <select class="form-select" id="lifeStateFilter">
+                            <option value="">All States</option>
+                            <option value="NY">New York</option>
+                            <option value="CA">California</option>
+                            <option value="TX">Texas</option>
+                            <option value="FL">Florida</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Branch</label>
+                        <select class="form-select" id="lifeBranchFilter">
+                            <option value="">All Branches</option>
+                            <option value="main">Main Branch</option>
+                            <option value="north">North Branch</option>
+                            <option value="south">South Branch</option>
+                            <option value="east">East Branch</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="applyFilters('life-insurance')">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="resetFilters('life-insurance')">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Life Insurance Policies</h5>
+                        <small class="text-muted">Showing 1-10 of 247 entries</small>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Policy ID</th>
+                                <th>Client Name</th>
+                                <th>Email</th>
+                                <th>Policy Amount</th>
+                                <th>Premium</th>
+                                <th>Status</th>
+                                <th>State</th>
+                                <th>Branch</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>LI-2024-001</strong></td>
+                                <td>John Smith</td>
+                                <td>john.smith@email.com</td>
+                                <td>$250,000</td>
+                                <td>$1,200/year</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>NY</td>
+                                <td>Main Branch</td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('LI-2024-001')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('LI-2024-001')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('LI-2024-001')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>LI-2024-002</strong></td>
+                                <td>Sarah Johnson</td>
+                                <td>sarah.johnson@email.com</td>
+                                <td>$500,000</td>
+                                <td>$2,400/year</td>
+                                <td><span class="badge bg-warning">Pending</span></td>
+                                <td>CA</td>
+                                <td>North Branch</td>
+                                <td>2024-01-18</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('LI-2024-002')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('LI-2024-002')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('LI-2024-002')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>LI-2024-003</strong></td>
+                                <td>Michael Brown</td>
+                                <td>michael.brown@email.com</td>
+                                <td>$100,000</td>
+                                <td>$800/year</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>TX</td>
+                                <td>South Branch</td>
+                                <td>2024-01-20</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('LI-2024-003')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('LI-2024-003')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('LI-2024-003')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hospicase Section -->
+        <div id="hospicase" class="content-section" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Hospicase Claims</h2>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" onclick="openImportModal('hospicase')">
+                        <i class="fas fa-upload me-2"></i>Import
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="exportData('hospicase')">
+                        <i class="fas fa-download me-2"></i>Export
+                    </button>
+                    <button class="btn btn-primary" onclick="openAddModal('hospicase')">
+                        <i class="fas fa-plus me-2"></i>Add New Claim
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Summary Stats for Hospicase -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-info bg-opacity-10 text-info">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h4 class="mb-1">834</h4>
+                        <p class="text-muted mb-0">Total Cases</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <h4 class="mb-1">156</h4>
+                        <p class="text-muted mb-0">Pending Claims</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <h4 class="mb-1">678</h4>
+                        <p class="text-muted mb-0">Settled Claims</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Search</label>
+                        <input type="text" class="form-control" placeholder="Search by patient name, claim ID, or hospital..." id="hospicaseSearchInput">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="hospicaseStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="settled">Settled</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Hospital</label>
+                        <select class="form-select" id="hospicaseHospitalFilter">
+                            <option value="">All Hospitals</option>
+                            <option value="general">General Hospital</option>
+                            <option value="mercy">Mercy Medical</option>
+                            <option value="saint">Saint Mary's</option>
+                            <option value="city">City Hospital</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Date Range</label>
+                        <input type="date" class="form-control" id="hospicaseDateFilter">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" onclick="applyFilters('hospicase')">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="resetFilters('hospicase')">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Hospicase Claims</h5>
+                        <small class="text-muted">Showing 1-10 of 834 entries</small>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Patient Name</th>
+                                <th>Hospital</th>
+                                <th>Treatment</th>
+                                <th>Claim Amount</th>
+                                <th>Status</th>
+                                <th>Admission Date</th>
+                                <th>Discharge Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>HC-2024-001</strong></td>
+                                <td>Alice Wilson</td>
+                                <td>General Hospital</td>
+                                <td>Cardiac Surgery</td>
+                                <td>$45,000</td>
+                                <td><span class="badge bg-success">Settled</span></td>
+                                <td>2024-01-10</td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('HC-2024-001')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('HC-2024-001')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('HC-2024-001')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>HC-2024-002</strong></td>
+                                <td>Robert Davis</td>
+                                <td>Mercy Medical</td>
+                                <td>Orthopedic Surgery</td>
+                                <td>$25,000</td>
+                                <td><span class="badge bg-warning">Pending</span></td>
+                                <td>2024-01-12</td>
+                                <td>2024-01-18</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('HC-2024-002')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('HC-2024-002')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('HC-2024-002')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>HC-2024-003</strong></td>
+                                <td>Emma Martinez</td>
+                                <td>Saint Mary's</td>
+                                <td>Emergency Care</td>
+                                <td>$8,500</td>
+                                <td><span class="badge bg-info">Approved</span></td>
+                                <td>2024-01-14</td>
+                                <td>2024-01-16</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewRecord('HC-2024-003')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="editRecord('HC-2024-003')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteRecord('HC-2024-003')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audit Logs Section -->
+        <div id="audit-logs" class="content-section" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Audit Logs</h2>
+                <button class="btn btn-outline-primary" onclick="exportAuditLogs()">
+                    <i class="fas fa-download me-2"></i>Export Logs
+                </button>
+            </div>
+            
+            <!-- Audit Log Filters -->
+            <div class="search-filters">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">User</label>
+                        <select class="form-select" id="auditUserFilter">
+                            <option value="">All Users</option>
+                            <option value="john.smith">John Smith</option>
+                            <option value="jane.doe">Jane Doe</option>
+                            <option value="mike.wilson">Mike Wilson</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Action</label>
+                        <select class="form-select" id="auditActionFilter">
+                            <option value="">All Actions</option>
+                            <option value="login">Login</option>
+                            <option value="view">View</option>
+                            <option value="edit">Edit</option>
+                            <option value="delete">Delete</option>
+                            <option value="import">Import</option>
+                            <option value="export">Export</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Date From</label>
+                        <input type="date" class="form-control" id="auditDateFrom">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Date To</label>
+                        <input type="date" class="form-control" id="auditDateTo">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Audit Log Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">System Audit Trail</h5>
+                        <small class="text-muted">Showing recent 50 entries</small>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                                <th>Module</th>
+                                <th>Record ID</th>
+                                <th>Details</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024-01-22 10:30:45</td>
+                                <td>john.smith@company.com</td>
+                                <td><span class="badge bg-warning text-dark">Admin</span></td>
+                                <td><span class="badge bg-info">Edit</span></td>
+                                <td>Life Insurance</td>
+                                <td>LI-2024-001</td>
+                                <td>Updated policy status from Pending to Active</td>
+                                <td>192.168.1.100</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-22 10:15:22</td>
+                                <td>jane.doe@company.com</td>
+                                <td><span class="badge bg-secondary">Viewer</span></td>
+                                <td><span class="badge bg-primary">View</span></td>
+                                <td>Hospicase</td>
+                                <td>HC-2024-002</td>
+                                <td>Viewed claim details</td>
+                                <td>192.168.1.105</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-22 09:45:10</td>
+                                <td>mike.wilson@company.com</td>
+                                <td><span class="badge bg-info">Auditor</span></td>
+                                <td><span class="badge bg-success">Export</span></td>
+                                <td>Life Insurance</td>
+                                <td>-</td>
+                                <td>Exported 50 records to Excel</td>
+                                <td>192.168.1.110</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-22 09:30:33</td>
+                                <td>john.smith@company.com</td>
+                                <td><span class="badge bg-warning text-dark">Admin</span></td>
+                                <td><span class="badge bg-danger">Delete</span></td>
+                                <td>Hospicase</td>
+                                <td>HC-2024-005</td>
+                                <td>Deleted duplicate claim record</td>
+                                <td>192.168.1.100</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-22 09:15:55</td>
+                                <td>sarah.jones@company.com</td>
+                                <td><span class="badge bg-secondary">Viewer</span></td>
+                                <td><span class="badge bg-warning">Import</span></td>
+                                <td>Life Insurance</td>
+                                <td>-</td>
+                                <td>Imported 25 new policy records from CSV</td>
+                                <td>192.168.1.108</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal fade" id="addEditModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add New Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEditForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="clientName" class="form-label">Client Name *</label>
+                                <input type="text" class="form-control" id="clientName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="clientEmail" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="clientEmail" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="policyAmount" class="form-label">Policy Amount *</label>
+                                <input type="number" class="form-control" id="policyAmount" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="premium" class="form-label">Premium *</label>
+                                <input type="number" class="form-control" id="premium" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label">Status *</label>
+                                <select class="form-select" id="status" required>
+                                    <option value="">Select Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="expired">Expired</option>
+                                    <option value="claimed">Claimed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State *</label>
+                                <select class="form-select" id="state" required>
+                                    <option value="">Select State</option>
+                                    <option value="NY">New York</option>
+                                    <option value="CA">California</option>
+                                    <option value="TX">Texas</option>
+                                    <option value="FL">Florida</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="branch" class="form-label">Branch *</label>
+                                <select class="form-select" id="branch" required>
+                                    <option value="">Select Branch</option>
+                                    <option value="main">Main Branch</option>
+                                    <option value="north">North Branch</option>
+                                    <option value="south">South Branch</option>
+                                    <option value="east">East Branch</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="audit-log">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Audit Info:</strong> This action will be logged with your user ID and timestamp.
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRecord()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal fade" id="importModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Import Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="importFile" class="form-label">Select CSV or Excel File</label>
+                        <input type="file" class="form-control" id="importFile" accept=".csv,.xlsx,.xls">
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Accepted formats: CSV, Excel (.xlsx, .xls). Maximum file size: 10MB
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="importOptions" class="form-label">Import Options</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="skipDuplicates" checked>
+                            <label class="form-check-label" for="skipDuplicates">
+                                Skip duplicate records
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="validateData" checked>
+                            <label class="form-check-label" for="validateData">
+                                Validate data before import
+                            </label>
+                        </div>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-download me-2"></i>
+                        <strong>Need a template?</strong> 
+                        <a href="#" onclick="downloadTemplate()">Download sample CSV template</a>
+                    </div>
+                    <div class="audit-log">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Audit Info:</strong> Import actions are logged with file name, record count, and user information.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="processImport()">
+                        <i class="fas fa-upload me-2"></i>Import Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-exclamation-triangle text-danger mb-3" style="font-size: 3rem;"></i>
+                        <h5>Are you sure you want to delete this record?</h5>
+                        <p class="text-muted">This action cannot be undone. The record will be permanently deleted from the system.</p>
+                    </div>
+                    <div class="audit-log">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Audit Info:</strong> Delete actions are logged with record details and user information.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="fas fa-trash me-2"></i>Delete Record
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Navigation functionality
+            function showSection(sectionId) {
+                // Hide all sections
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(section => section.style.display = 'none');
+                
+                // Show selected section
+                document.getElementById(sectionId).style.display = 'block';
+                
+                // Update active nav link
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+            }
+            
+            // Make showSection globally available
+            window.showSection = showSection;
+            
+            // Modal management
+            let currentModal = null;
+            let currentRecordId = null;
+            
+            window.openAddModal = function(module) {
+                currentModal = 'add';
+                document.getElementById('modalTitle').textContent = 
+                    module === 'life-insurance' ? 'Add New Life Insurance Policy' : 'Add New Hospicase Claim';
+                document.getElementById('addEditForm').reset();
+                new bootstrap.Modal(document.getElementById('addEditModal')).show();
+            };
+            
+            window.editRecord = function(recordId) {
+                currentModal = 'edit';
+                currentRecordId = recordId;
+                document.getElementById('modalTitle').textContent = `Edit Record ${recordId}`;
+                // TODO: Load record data from API
+                new bootstrap.Modal(document.getElementById('addEditModal')).show();
+            };
+            
+            window.viewRecord = function(recordId) {
+                // TODO: Open view modal with record details
+                console.log('View record:', recordId);
+            };
+            
+            window.deleteRecord = function(recordId) {
+                currentRecordId = recordId;
+                new bootstrap.Modal(document.getElementById('deleteModal')).show();
+            };
+            
+            window.confirmDelete = function() {
+                // TODO: Implement delete API call
+                console.log('Delete record:', currentRecordId);
+                bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+            };
+            
+            window.saveRecord = function() {
+                const form = document.getElementById('addEditForm');
+                if (form.checkValidity()) {
+                    // TODO: Implement save API call
+                    console.log('Save record:', currentModal, currentRecordId);
+                    bootstrap.Modal.getInstance(document.getElementById('addEditModal')).hide();
+                } else {
+                    form.classList.add('was-validated');
+                }
+            };
+            
+            // Import/Export functionality
+            window.openImportModal = function(module) {
+                document.querySelector('#importModal .modal-title').textContent = 
+                    `Import ${module === 'life-insurance' ? 'Life Insurance' : 'Hospicase'} Data`;
+                new bootstrap.Modal(document.getElementById('importModal')).show();
+            };
+            
+            window.processImport = function() {
+                const fileInput = document.getElementById('importFile');
+                if (fileInput.files.length === 0) {
+                    alert('Please select a file to import');
+                    return;
+                }
+                // TODO: Implement file upload and processing
+                console.log('Process import:', fileInput.files[0]);
+                bootstrap.Modal.getInstance(document.getElementById('importModal')).hide();
+            };
+            
+            window.exportData = function(module) {
+                // TODO: Implement export functionality
+                console.log('Export data:', module);
+            };
+            
+            window.downloadTemplate = function() {
+                // TODO: Generate and download CSV template
+                console.log('Download template');
+            };
+            
+            // Filter functionality
+            window.applyFilters = function(module) {
+                // TODO: Implement filter logic
+                console.log('Apply filters:', module);
+            };
+            
+            window.resetFilters = function(module) {
+                // TODO: Reset all filters
+                console.log('Reset filters:', module);
+            };
+            
+            // Dashboard functionality
+            window.refreshDashboard = function() {
+                // TODO: Reload dashboard data
+                console.log('Refresh dashboard');
+            };
+            
+            // Audit logs
+            window.exportAuditLogs = function() {
+                // TODO: Export audit logs
+                console.log('Export audit logs');
+            };
+            
+            // Authentication
+            window.logout = function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    // TODO: Implement logout functionality
+                    console.log('Logout user');
+                }
+            };
+            
+            // Initialize app
+            document.addEventListener('DOMContentLoaded', function() {
+                // Show dashboard by default
+                showSection('dashboard');
+                
+                // Initialize tooltips
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

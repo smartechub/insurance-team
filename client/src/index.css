@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Custom insurance theme colors */
+  --insurance-primary: hsl(207, 90%, 54%);
+  --insurance-primary-dark: hsl(207, 90%, 35%);
+  --insurance-sidebar: linear-gradient(180deg, hsl(207, 90%, 54%) 0%, hsl(207, 90%, 35%) 100%);
+  --insurance-success: hsl(142, 71%, 45%);
+  --insurance-warning: hsl(45, 93%, 47%);
+  --insurance-danger: hsl(0, 84%, 60%);
+  --insurance-info: hsl(200, 94%, 86%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-size: 0.875rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .sidebar {
+    @apply min-h-screen;
+    background: var(--insurance-sidebar);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .sidebar-nav-link {
+    @apply text-white/80 px-6 py-3 rounded-lg mx-1 transition-all duration-300 flex items-center gap-3 hover:bg-white/10 hover:text-white hover:translate-x-1;
+  }
+  
+  .sidebar-nav-link.active {
+    @apply bg-white/10 text-white translate-x-1;
+  }
+  
+  .stats-card {
+    @apply bg-white rounded-xl p-6 shadow-sm transition-all duration-200 border border-black/5 hover:shadow-md hover:-translate-y-0.5;
+  }
+  
+  .stats-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4;
+  }
+  
+  .table-container {
+    @apply bg-white rounded-xl shadow-sm overflow-hidden border border-black/5;
+  }
+  
+  .table-header {
+    @apply bg-gray-50 px-6 py-4 border-b border-black/10;
+  }
+  
+  .search-filters {
+    @apply bg-white rounded-xl p-6 mb-6 shadow-sm border border-black/5;
+  }
+  
+  .user-info {
+    @apply bg-white/10 rounded-lg p-4 mb-4;
+  }
+  
+  .role-badge {
+    @apply text-xs px-2 py-1 rounded uppercase tracking-wider;
+  }
+  
+  .audit-log {
+    @apply text-xs text-gray-600 bg-gray-50 px-3 py-2 rounded mt-2;
+  }
+  
+  .action-buttons {
+    @apply flex gap-2;
+  }
+  
+  .action-buttons .btn {
+    @apply px-3 py-1.5 rounded text-sm;
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply bg-[hsl(207,90%,54%)] text-white border-none rounded-lg px-4 py-2 font-medium transition-all duration-200 hover:bg-[hsl(207,90%,35%)] hover:-translate-y-px;
+  }
+  
+  .btn-outline-primary {
+    @apply text-[hsl(207,90%,54%)] border-[hsl(207,90%,54%)] rounded-lg;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .badge-info {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .badge-secondary {
+    @apply bg-gray-100 text-gray-800;
+  }
+  
+  .form-input {
+    @apply rounded-lg border border-gray-300 px-3 py-2 transition-all duration-150 focus:border-[hsl(207,90%,54%)] focus:ring-2 focus:ring-[hsl(207,90%,54%)]/25;
+  }
+  
+  .form-select {
+    @apply rounded-lg border border-gray-300 px-3 py-2 transition-all duration-150 focus:border-[hsl(207,90%,54%)] focus:ring-2 focus:ring-[hsl(207,90%,54%)]/25;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidebar {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    @apply fixed left-0 top-0 z-50 w-80;
+  }
+  
+  .main-content {
+    @apply ml-0 p-4;
+  }
+  
+  /* Mobile-friendly tables */
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+  
+  /* Mobile-friendly buttons */
+  .action-buttons {
+    @apply flex gap-1;
+  }
+  
+  .action-buttons button {
+    @apply text-xs p-1;
+  }
+  
+  /* Mobile-friendly forms */
+  .modal-content {
+    @apply mx-4 max-w-none;
+  }
+  
+  /* Touch-friendly interactive elements */
+  button, 
+  a[role="button"],
+  .clickable {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Ensure logout button is always visible */
+  .sidebar nav > div {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  /* Hamburger menu styling */
+  .mobile-menu-btn {
+    @apply flex md:hidden;
+  }
+}
